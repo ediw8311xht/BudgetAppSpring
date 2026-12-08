@@ -1,0 +1,19 @@
+
+<!--
+  <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title>Budget App</title>
+  </head>
+  <body>
+    <h2>here</h2>
+  </body>
+</html>
+
+<!--
+  # vi: ft=html:syntax=html:
+-->
