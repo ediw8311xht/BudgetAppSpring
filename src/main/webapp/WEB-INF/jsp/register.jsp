@@ -11,9 +11,9 @@
   <body>
     <div id="register">
       <h1>Register</h1>
-      <form id="register" action="<c:url value='/register' />"  method="post">
+      <form id="user" action="<c:url value='/register' />"  method="post">
         <label for="username">username: </label>
-        <input name="username" type="string" />
+        <input name="username" type="text" />
 
         <label for="password">password: </label>
         <input name="password" type="password" />

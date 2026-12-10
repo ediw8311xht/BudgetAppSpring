@@ -10,25 +10,24 @@ import org.springframework.beans.factory.annotation.*;
 
 @Service
 public class UserService {
-    @Autowired
-    private UserRepository userRepository;
+    // @Autowired // @Autowired
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     public boolean registerUser(UserDto userDto) {
-        if (userRepository.findByUsername(userDto.getUsername()) != null)
-            return false; // username already exists
+        if (userRepository.existsByUsername(userDto.getUsername()))
+            return false;
 
         User user = new User();
         user.setUsername(userDto.getUsername());
         user.setPassword(
-                passwordEncoder.encode(userDto.getPassword()));
+            passwordEncoder.encode(userDto.getPassword()));
         userRepository.save(user);
         return true;
-    }
-
-    public User findByUsername(String username) {
-        return userRepository.findByUsername(username);
     }
 }

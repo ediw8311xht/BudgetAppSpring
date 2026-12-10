@@ -3,6 +3,7 @@
 /home/maceurt/Desktop/Coding/JAVA/Maven/FinalProject/src/main/java/com/maxballard/java/budgetapp/controller/MyController.java
 /home/maceurt/Desktop/Coding/JAVA/Maven/FinalProject/src/main/java/com/maxballard/java/budgetapp/dao/BudgetDAO.java
 /home/maceurt/Desktop/Coding/JAVA/Maven/FinalProject/src/main/java/com/maxballard/java/budgetapp/model/Budget.java
+/home/maceurt/Desktop/Coding/JAVA/Maven/FinalProject/src/main/java/com/maxballard/java/budgetapp/model/MyUserDetailsService.java
 /home/maceurt/Desktop/Coding/JAVA/Maven/FinalProject/src/main/java/com/maxballard/java/budgetapp/model/User.java
 /home/maceurt/Desktop/Coding/JAVA/Maven/FinalProject/src/main/java/com/maxballard/java/budgetapp/model/UserDto.java
 /home/maceurt/Desktop/Coding/JAVA/Maven/FinalProject/src/main/java/com/maxballard/java/budgetapp/model/UserRepository.java

@@ -2,6 +2,7 @@ package com.maxballard.java.budgetapp;
 
 // based on: spring-security-samples/servlet/java-configuration/hello-mvc-security/src/main/java/example/SecurityConfiguration.java
 
+import com.maxballard.java.budgetapp.model.MyUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -18,6 +19,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.config.annotation.web.configurers.LogoutConfigurer;
 import org.springframework.security.web.util.matcher.*;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
@@ -29,31 +35,47 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 @EnableWebSecurity
 public class SecurityConfiguration {
 
+    private final MyUserDetailsService userDetailsService;
+
+    public SecurityConfiguration(MyUserDetailsService userDetailsService) { this.userDetailsService = userDetailsService; }
+
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) {
+    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+        // only temporary for testing (shouldn't use in production i know i know)
+        .csrf((csrf) -> csrf.disable())
         .authorizeHttpRequests( (requests) -> requests
                                 .requestMatchers("/favicon.ico", "/", "/home", "/WEB-INF/jsp/**").permitAll()
                                 .requestMatchers("/login", "/register").anonymous()
                                 .anyRequest().authenticated()
                               )
         .formLogin( Customizer.withDefaults())
-        .logout(LogoutConfigurer::permitAll);
+        .logout(LogoutConfigurer::permitAll)
+        ;
         return http.build();
     }
 
     @Bean
-    PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+    PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
 
     @Bean
-    UserDetailsService userDetailsService(PasswordEncoder encoder) {
-        String password = encoder.encode("password");
-        // deafult user
-        UserDetails user = User.withUsername("user").password(password).roles("USER").build();
-        return new InMemoryUserDetailsManager(user);
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) { return config.getAuthenticationManager(); }
+
+    @Bean
+    public AuthenticationProvider authenticationProvider(PasswordEncoder passwordEncoder) {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
+        provider.setPasswordEncoder(passwordEncoder);
+        return provider;
     }
+
+    // @Bean // {{{
+    // UserDetailsService userDetailsService(PasswordEncoder encoder) {
+    //     String password = encoder.encode("password");
+    //     // deafult user
+    //     UserDetails user = User.withUsername("user").password(password).roles("USER").build();
+    //     return new InMemoryUserDetailsManager(user);
+    // }
+
     //    @Bean
     //    public PasswordEncoder passwordEncoder() {
     //        return new BCryptPasswordEncoder();
@@ -68,5 +90,5 @@ public class SecurityConfiguration {
     //            .roles("USER")
     //            .build();
     //        return new InMemoryUserDetailsManager(user);
-    // }
+    // } // }}}
 }
