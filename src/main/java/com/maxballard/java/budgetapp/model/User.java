@@ -16,7 +16,6 @@ public class User implements UserDetails{
         this.username = username; this.password = password; this.email = email;
     }
 
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return Arrays.asList(new SimpleGrantedAuthority("ROLE_USER"));
