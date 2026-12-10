@@ -3,9 +3,9 @@ package com.maxballard.java.budgetapp.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.ModelAndView;
+// import org.springframework.web.servlet.ModelAndView;
 import org.springframework.web.context.request.WebRequest;
-import java.util.ArrayList;
+// import java.util.ArrayList;
 // import com.sun.tools.javac.util.List;
 import java.util.List;
 
@@ -17,14 +17,17 @@ public class MyController {
         return "index";
     }
 
-    @GetMapping("/user/")
-    public String user(Model model) {
-        return "index";
+    @GetMapping("/login")
+    public String user(WebRequest we, Model model) {
+        return "login";
     }
 
-    @GetMapping("/user/register")
+    @GetMapping("/register")
     public String register(WebRequest we, Model model) {
-        return "index";
+        return "register";
     }
+
+    // @PostMapping("/register")
+    // public ModelAndView registerNewUser(@ModelAttribute("user") @Valid 
 
 }

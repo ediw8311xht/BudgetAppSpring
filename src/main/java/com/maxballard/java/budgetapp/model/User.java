@@ -1,29 +1,27 @@
 package com.maxballard.java.budgetapp.model;
-import org.springframework.security.core.userdetails.*;
-import org.springframework.security.core.*;
-import java.util.*;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-// import javax.persistence.Entity;
+import jakarta.persistence.*;
+import java.util.List;
 
-// https://docs.spring.io/spring-security/site/docs/current/api/org/springframework/security/core/userdetails/UserDetails.html
-// @Entity
-public class User implements UserDetails{
-    private final String username;
-    private final String password;
-    private final String email;
+@Entity
+@Table(name = "users")
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    public User(String username, String password, String email) {
-        this.username = username; this.password = password; this.email = email;
-    }
+    @Column(nullable = false, unique = true, updatable = false)
+    private String username;
 
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return Arrays.asList(new SimpleGrantedAuthority("ROLE_USER"));
-    }
+    @Column(nullable = false)
+    private String password;
 
-    public String getUsername() { return this.username; }
+    @OneToMany(mappedBy="user")
+    private List<Budget> budgets;
 
-    public String getPassword() { return this.password; }
-    // @Override kkkkk
-    // private ArrayList<
+    String getPassword()                { return this.password; }
+    void   setPassword(String password) { this.password = password; }
+    String getUsername()                { return this.username; }
+    void   setUsername(String username) { this.username = username; }
+    Long   getId()                      { return this.id; }
+    void   setId(Long id)               { this.id = id; }
 }
