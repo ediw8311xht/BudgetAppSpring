@@ -1,6 +1,7 @@
 com/maxballard/java/budgetapp/BudgetAppApplication.class
 com/maxballard/java/budgetapp/controller/MyController.class
 com/maxballard/java/budgetapp/model/UserRepository.class
+com/maxballard/java/budgetapp/model/BudgetLine.class
 com/maxballard/java/budgetapp/model/UserService.class
 com/maxballard/java/budgetapp/SecurityConfiguration.class
 com/maxballard/java/budgetapp/model/User.class
