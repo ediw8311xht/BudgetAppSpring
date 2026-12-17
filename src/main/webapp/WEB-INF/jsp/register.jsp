@@ -1,5 +1,6 @@
 <!--
   <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+  <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
 -->
 
 <!DOCTYPE html>
@@ -9,25 +10,19 @@
     <title>Register</title>
   </head>
   <body>
+    <%@include file="topbar.jsp" %>
+
     <div id="register">
       <h1>Register</h1>
-      <form id="user" action="<c:url value='/register' />"  method="post">
-        <label for="username">username: </label>
-        <input name="username" type="text" />
+      <form:form method="POST" action="/register" modelAttribute="userdto">
+        <form:label path="username">username</form:label>
+        <form:input path="username" type="text"/>
 
-        <label for="password">password: </label>
-        <input name="password" type="password" />
-
-        <!-- <label for="password">password: </label> -->
-        <!-- <input name="password" type="string" /> -->
-
-        <button type="submit">submit</button>
-
-      </form>
+        <form:label path="password">password</form:label>
+        <form:input path="password" type="password"/>
+        <input type="submit" value="submit"/>
+      </form:form>
     </div>
   </body>
 </html>
 
-<!--
-  # vi: ft=html:syntax=html:
--->

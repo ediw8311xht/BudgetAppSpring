@@ -14,6 +14,12 @@ import com.maxballard.java.budgetapp.model.UserDto;
 import java.util.List;
 import org.springframework.web.servlet.ModelAndView;
 import jakarta.validation.Valid;
+import java.security.Principal;
+import org.springframework.ui.ModelMap;
+import org.springframework.security.core.context.*;
+import org.springframework.security.core.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 
 @Controller
 public class MyController {
@@ -26,22 +32,33 @@ public class MyController {
     }
     // private UserRepository userRepository;
     @GetMapping("/")
-    public String home(Model model) {
+    public String home() {
         return "index";
     }
 
     @GetMapping("/login")
-    public String user(WebRequest we, Model model) {
+    public String user(Principal p) {
         return "login";
     }
 
     @GetMapping("/register")
-    public String register(WebRequest we, Model model) {
-        return "register";
+    public ModelAndView register(Principal p) {
+        // Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (p != null ) {
+            return new ModelAndView("redirect:/");
+        }
+        return new ModelAndView("register", "userdto", new UserDto());
     }
+    // public ModelAndView register(@AuthenticationPrincipal UserDetails user) {
+    //     // Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+    //     if (user != null ) {
+    //         return new ModelAndView("/");
+    //     }
+    //     return new ModelAndView("register", "userdto", new UserDto());
+    // }
 
     @PostMapping("/register")
-    public ModelAndView registerNewUser(UserDto user) {
+    public ModelAndView registerNewUser(@ModelAttribute("userdto") UserDto user) {
         System.out.println(user.toString());
         if (userService.registerUser(user)) {
             return new ModelAndView("redirect:/login");

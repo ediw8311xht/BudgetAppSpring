@@ -4,11 +4,11 @@ import jakarta.validation.constraints.*;
 public class UserDto {
 
     @NotNull
-    @Size(min = 4, max = 20)
+    @Size(min = 3, max = 30)
     private String username;
 
     @NotNull
-    @Size(min = 4, max = 20)
+    @Size(min = 3, max = 30)
     private String password;
 
     public UserDto() {}
