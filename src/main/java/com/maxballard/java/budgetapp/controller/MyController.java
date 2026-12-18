@@ -32,15 +32,17 @@ public class MyController {
     }
     // private UserRepository userRepository;
     @GetMapping("/")
-    public String home() {
-        return "index";
-    }
+    public String home() { return "index"; }
 
     @GetMapping("/login")
-    public String user(Principal p) {
-        return "login";
-    }
+    public String user(Principal p) { return "login"; }
 
+    // @GetMapping("/login")
+    // public St login() {
+    //     return new ModelAndView("redirect:/");
+    // }
+
+    /* ---------- REGISTER ---------- */
     @GetMapping("/register")
     public ModelAndView register(Principal p) {
         // Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -49,16 +51,18 @@ public class MyController {
         }
         return new ModelAndView("register", "userdto", new UserDto());
     }
-    // public ModelAndView register(@AuthenticationPrincipal UserDetails user) {
-    //     // Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-    //     if (user != null ) {
-    //         return new ModelAndView("/");
-    //     }
-    //     return new ModelAndView("register", "userdto", new UserDto());
+
+
+
+
+    /* ---------- POST MAPPINGS ---------- */
+    // @PostMapping("/login")
+    // public ModelAndView login(@ModelAttribute("userdto") UserDto user) {
+    //     return new ModelAndView("redirect:/");
     // }
 
     @PostMapping("/register")
-    public ModelAndView registerNewUser(@ModelAttribute("userdto") UserDto user) {
+    public ModelAndView register(@ModelAttribute("userdto") UserDto user) {
         System.out.println(user.toString());
         if (userService.registerUser(user)) {
             return new ModelAndView("redirect:/login");
@@ -67,9 +71,9 @@ public class MyController {
         }
     }
 
-    @PostMapping("/loginStatus")
-    public String loginStatus(WebRequest we) {
-        return "loginStatus";
-    }
-
+    // @PostMapping("/loginStatus")
+    // public String loginStatus(WebRequest we) {
+    //     return "loginStatus";
+    // }
+    //
 }

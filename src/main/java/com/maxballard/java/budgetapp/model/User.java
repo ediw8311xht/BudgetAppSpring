@@ -22,6 +22,11 @@ public class User {
     public  String getPassword()                { return this.password; }
     public  void   setPassword(String password) { this.password = password; }
 
+    // @Column(nullable = false)
+    // private String roles;
+    // public  String getRoles() { return this.roles; };
+    // public  void   setRoles(String roles) { this.roles = roles; }
+
     @OneToMany(mappedBy="user") // refers to property in associated object
     private List<Budget> budgets;
     public  List<Budget>  getBudgets()                     { return this.budgets; }

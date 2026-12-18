@@ -37,7 +37,9 @@ public class SecurityConfiguration {
 
     private final MyUserDetailsService userDetailsService;
 
-    public SecurityConfiguration(MyUserDetailsService userDetailsService) { this.userDetailsService = userDetailsService; }
+    public SecurityConfiguration(MyUserDetailsService userDetailsService) {
+        this.userDetailsService = userDetailsService;
+    }
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -45,21 +47,32 @@ public class SecurityConfiguration {
         // only temporary for testing (shouldn't use in production i know i know)
         .csrf((csrf) -> csrf.disable())
         .authorizeHttpRequests( (requests) -> requests
+                                // allowing any to access web-inf/jsp preventing issues with rendering/redirects
                                 .requestMatchers("/favicon.ico", "/", "/home", "/WEB-INF/jsp/**").permitAll()
+                                // real rules
                                 .requestMatchers("/login", "/register").anonymous()
+                                .requestMatchers("/logout", "/profile").authenticated()
                                 .anyRequest().authenticated()
                               )
-        .formLogin( Customizer.withDefaults())
+        // custom login page
+        // .formLogin( (form) -> form
+        //             .loginPage("/login")
+        //             .permitAll())
+        .formLogin(Customizer.withDefaults()) // for default spring provided login page
         .logout(LogoutConfigurer::permitAll)
         ;
         return http.build();
     }
 
     @Bean
-    PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+    PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) { return config.getAuthenticationManager(); }
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) {
+        return config.getAuthenticationManager();
+    }
 
     @Bean
     public AuthenticationProvider authenticationProvider(PasswordEncoder passwordEncoder) {

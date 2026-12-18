@@ -13,7 +13,6 @@ public class BudgetLine {
         INCOME,
 
         MISC,
-
     };
 
     @Id 
@@ -42,6 +41,4 @@ public class BudgetLine {
     private Double amount; 
     public  Double getAmount()             { return this.amount; }
     public  void   setAmount(Double value) { this.amount = value; }
-
-
 }

@@ -10,7 +10,6 @@ import org.springframework.beans.factory.annotation.*;
 
 @Service
 public class UserService {
-    // @Autowired // @Autowired
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
