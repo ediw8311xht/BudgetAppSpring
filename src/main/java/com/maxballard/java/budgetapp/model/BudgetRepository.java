@@ -14,5 +14,6 @@ public interface BudgetRepository extends JpaRepository<Budget, Long> {
     public Optional<Budget> findByUserUsernameAndName(String username, String name);
     // public Optional<Budget> findByUserAndName(User user, String name);
 
-    public boolean          existsByUserAndName(User user, String name);
+    public boolean  existsByUserAndName(User user, String name);
+    public boolean  existsByUserUsernameAndName(String username, String name);
 }

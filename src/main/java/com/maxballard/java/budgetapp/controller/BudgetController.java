@@ -23,6 +23,8 @@ import org.springframework.security.core.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import com.maxballard.java.budgetapp.model.BudgetRepository;
+import org.springframework.validation.BindingResult;
+import java.util.Collections;
 // }}}
 
 @Controller
@@ -40,16 +42,27 @@ public class BudgetController {
     }
 
     @GetMapping("/view")
-    public ModelAndView view(@RequestParam("username") String username,
-                         @RequestParam("budgetName") String budgetName,
-                         Model model) {
+    public ModelAndView view(
+        @RequestParam("username") String username,
+        @RequestParam("budgetName") String budgetName,
+        Model model
+    ) {
         Optional<Budget> budget = this.budgetRepository.findByUserUsernameAndName(username, budgetName);
         if (budget.isEmpty()) return new ModelAndView("redirect:/404");
         else return new ModelAndView("budget/view", "budgetDto", new BudgetDto(budget.get()));
     }
 
-    @GetMapping("/add")  public String add()
-    { return "budget/add"; }
-    @GetMapping("/edit") public String edit() 
-    { return "budget/edit"; }
+    @GetMapping("/edit") public String edit() { return "budget/edit"; }
+
+    @PostMapping("/new")
+    public ModelAndView add(@ModelAttribute("budgetDto") BudgetDto budget, BindingResult binding, Principal p) {
+        if (binding.hasErrors()) { return new ModelAndView("redirect:/404"); }
+        if (budgetRepository.existsByUserUsernameAndName(p.getName(), budget.name())) {
+            return new ModelAndView("redirect:/budget/view");
+        } else {
+            User user = userService.findByUsername(p.getName()).get();
+            Budget newBudget = new Budget(user);
+            return new ModelAndView("redirect:/");
+        }
+    }
 }

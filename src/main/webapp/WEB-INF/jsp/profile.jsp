@@ -1,5 +1,4 @@
-
-<!--
+<!-- {{{
   <%@ taglib prefix="c" uri="jakarta.tags.core" %>
   <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 -->
@@ -11,12 +10,15 @@
     <title><c:out value="${userProfileDto.username}"/></title>
   </head>
   <body>
+    <!-- }}} -->
     <%@include file="topbar.jsp" %>
 
+      <!--   <!-- https://www.tutorialspoint.com/jsp/jstl_core_param_tag.htm -->
     <div id="profile">
-      <h3 id="profile-username"><c:out value="${userProfileDto.username}"/></h3>
+      <h3 id="profile-username">User: <span color="green"><c:out value="${userProfileDto.username}"/></span></h3>
 
       <div id="profile-budgets">
+        <h2>Budgets:</h2>
         <c:forEach var="budget" items="${userProfileDto.budgets}">
           <c:url value="/budget/view" var="budgetUrl">
             <c:param name="username"   value="${userProfileDto.username}"/>
@@ -24,22 +26,25 @@
           </c:url>
           <a class="budget-view">
             <span id="budget-name"  class="budget-attr"><c:out value="${budget.name}"/></span>
-            <span id="budget-amount"class="budget-attr"><c:out value="${budget.amount}"/></span>
+            <span id="budget-amount" class="budget-attr"><c:out value="${budget.amount}"/></span>
+            <!-- <%-- <span id="budget-amount" class="budget-attr"><c:out value="${budget.amount}"/></span> --%> -->
             <!-- https://www.tutorialspoint.com/jsp/jstl_core_param_tag.htm -->
           </a>
         </c:forEach>
-        <sec:authorize access="hasAnyAuthority('ROLE_USER')">
-        </sec:authorize>
-        <a id="bugetclass="budget-view">
-          <span id="budget-name"  class="budget-attr"><c:out value="${budget.name}"/></span>
-          <span id="budget-amount"class="budget-attr"><c:out value="${budget.amount}"/></span>
-          <!-- https://www.tutorialspoint.com/jsp/jstl_core_param_tag.htm -->
-        </a>
-      </div>
-    </div>
-  </body>
-</html>
 
+
+      </div>
+      <c:if test="${userProfileDto.currentUser}">
+        <form method="POST" action="/budget/new">
+          <input id="new-budget-username" name="username" type="hidden"/>
+          <label for="new-budget-name">name:</label>
+          <input id="new-budget-name" name="name" type="text"/>
+          <input type="submit" value="submit"/>
+        </form>
+      </c:if>
+    </div>
+  </body><!-- {{{ -->
+</html>
 <style>
 .budget-view {
   display: block;
@@ -50,12 +55,24 @@
   display: inline-block;
   padding: 5px 20px;
   background-color: black;
+  color: green;
 }
 .budget-amount {
   color: green;
 }
+#profile-budgets {
+  background-color: #997700;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+}
+
+#budget-add-new {
+  background-color: #99FF99;
+  color: black;
+}
+
 
 </style>
 <!--
   # vim: ft=html:syntax=html:
--->
+}}}-->

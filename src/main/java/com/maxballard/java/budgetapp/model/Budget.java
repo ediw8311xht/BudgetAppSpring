@@ -1,5 +1,6 @@
 package com.maxballard.java.budgetapp.model;
 import java.util.List;
+import java.util.Collections;
 import jakarta.persistence.*;
 
 
@@ -30,4 +31,13 @@ public class Budget {
     private String name;
     public  String getName() { return this.name; }
     public  void   setName(String name) { this.name = name; }
+
+    protected Budget() {}
+    public Budget(User user, String name, List<BudgetLine> items) { 
+        this.user = user;
+        this.name = name;
+        this.items = items;
+    }
+    public Budget(User user, String name) { this(user, name, Collections.emptyList()); }
+    public Budget(User user)              { this(user, null); }
 }

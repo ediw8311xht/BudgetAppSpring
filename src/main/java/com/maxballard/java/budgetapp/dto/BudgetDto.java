@@ -8,7 +8,7 @@ import java.util.stream.*;
 public record BudgetDto(
     @NotBlank String user,
     @NotBlank String name,
-    List<BudgetLineDto> budgetLines
+    List<BudgetLineDto> items
 ) {
     public BudgetDto(String user, String name) { this(user, name, Collections.emptyList()); }
     public BudgetDto(Budget budget) {

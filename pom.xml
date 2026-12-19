@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
-<!-- i don't have to specify version for my dependencies since spring boot parent BOM specifies versions -->
+<!-- don't have to specify version for dependencies since spring boot parent BOM specifies versions -->
 <!-- https://www.baeldung.com/spring-boot-starter-parent -->
 	<parent>
 		<groupId>org.springframework.boot</groupId>
@@ -32,8 +32,8 @@
     </dependency>
   <!-- user authentication -->
     <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-security</artifactId>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-security</artifactId>
     </dependency>
   <!-- persistence with jpa -->
     <dependency>
@@ -44,18 +44,23 @@
   <!-- https://docs.spring.io/spring-boot/reference/io/validation.html -->
   <!-- https://stackoverflow.com/questions/36173332/difference-between-valid-and-validated-in-spring -->
     <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-validation</artifactId>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
     </dependency>
-  <!-- in memory database -->
+  <!-- database -->
 		<dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
 			<scope>runtime</scope>
 		</dependency>
-<!--|=======================|
-    |          jsp          |
-    |=======================|-->
+    <!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-h2console -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-h2console</artifactId>
+    </dependency>
+  <!--|=|===================|=|
+      |=|        jsp        |=|
+      |=|===================|=|-->
   <!-- spring security taglibs jsp -->
     <dependency>
       <groupId>org.springframework.security</groupId>
@@ -74,10 +79,11 @@
       <groupId>org.glassfish.web</groupId>
       <artifactId>jakarta.servlet.jsp.jstl</artifactId>
     </dependency>
-<!--|=======================|
-    |=======================|-->
+  <!--|=======================|
+      |=======================|
+      |=======================|-->
   </dependencies>
-<!-- -->
+<!-- build -->
 	<build>
 		<plugins>
     <!-- https://docs.spring.io/spring-boot/maven-plugin/index.html -->

@@ -20,6 +20,7 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     } // }}}
 
+    public boolean existsByUsername(String username)      { return this.userRepository.existsByUsername(username); }
     public Optional<User> findByUsername(String username) { return this.userRepository.findByUsername(username); }
     public boolean registerUser(NewUserDto newUserDto) {
         if (userRepository.existsByUsername(newUserDto.username()))

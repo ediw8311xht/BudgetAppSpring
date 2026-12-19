@@ -45,13 +45,16 @@ public class SecurityConfiguration {
     SecurityFilterChain securityFilterChain(HttpSecurity http) /* throws Exception */ {
         http
         // only temporary for testing (shouldn't use in production i know i know)
-        .csrf((csrf) -> csrf.disable())
+        .csrf((csrf) -> csrf.disable()) // TESTING ONLY
+        .headers((headers) -> headers.frameOptions(frame -> frame.sameOrigin()))
         .authorizeHttpRequests( (requests) -> requests
                                 // allowing any to access web-inf/jsp preventing issues with rendering/redirects
-                                .requestMatchers("/favicon.ico", "/", "/home", "/WEB-INF/jsp/**").permitAll()
+                                .requestMatchers("/h2-console/**").permitAll()
+                                
+                                .requestMatchers("/favicon.ico", "/", "/home", "/WEB-INF/jsp/**", "/profile").permitAll() // TESTING ONLY
                                 // real rules
                                 .requestMatchers("/login", "/register").anonymous()
-                                .requestMatchers("/logout", "/profile").authenticated()
+                                .requestMatchers("/logout", "/new").authenticated()
                                 .anyRequest().authenticated()
                               )
         // custom login page

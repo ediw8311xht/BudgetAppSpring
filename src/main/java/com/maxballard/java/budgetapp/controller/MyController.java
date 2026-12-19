@@ -36,17 +36,18 @@ public class MyController {
         this.authenticationManager = authenticationManager;
         this.budgetRepository      = budgetRepository;
     } // }}}
-    @GetMapping("/")        public String home()            { return "index"; }
-    @GetMapping("/login")   public String user(Principal p) { return   "login"; }
-    @GetMapping("/404")     public String error404()        { return "404";   }
+    @GetMapping("/")        public String home()        { return "index"; }
+    @GetMapping("/login")   public String user()        { return "login"; }
+    @GetMapping("/404")     public String error404()    { return "404";   }
 
     @GetMapping("/profile")
     public ModelAndView profile(@RequestParam("username") String username, Principal p) {
         Optional<User> user = this.userService.findByUsername(username);
         System.out.println(user);
         System.out.println(username);
-        if (user.isEmpty()) return new ModelAndView("redirect:/404");
-        else                return new ModelAndView("profile", "userProfileDto", new UserProfileDto(user.get()));
+        return user.isEmpty()
+            ? new ModelAndView("redirect:/404")
+            : new ModelAndView( "profile", "userProfileDto", new UserProfileDto(user.get(), p));
 
     }
 

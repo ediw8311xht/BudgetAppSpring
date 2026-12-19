@@ -3,8 +3,9 @@
   <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 -->
 
-<!-- <sec:authorize access="hasAnyAuthority('ROLE_USER')" var="isAuthenticated"> -->
-<!-- </sec:authorize> -->
+<sec:authorize access="hasAnyAuthority('ROLE_USER')" var="isAuthenticated">
+</sec:authorize>
+<div class="auth-el" id="button-home-wrapper"><a href="/" >home</a></div>
 <c:choose>
   <c:when test="${pageContext.request.userPrincipal.name != null}">
     <c:url value="/profile" var="profileUrl">
@@ -20,6 +21,9 @@
 </c:choose>
 
 <style>
+#button-home-wrapper {
+  float: left !important;
+}
 .auth-el a {
   display: inline-block;
 }

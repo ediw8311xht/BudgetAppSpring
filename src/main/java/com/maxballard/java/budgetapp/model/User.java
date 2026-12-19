@@ -1,6 +1,7 @@
 package com.maxballard.java.budgetapp.model;
 import jakarta.persistence.*;
 import java.util.List;
+import java.security.Principal;
 
 @Entity
 @Table(name = "users")
@@ -27,8 +28,10 @@ public class User {
     private List<Budget> budgets;
     public  List<Budget>  getBudgets()                     { return this.budgets; }
     public  void          setBudgets(List<Budget> budgets) { this.budgets = budgets; }
-    // @Column(nullable = false) // {{{
-    // private String roles;
-    // public  String getRoles() { return this.roles; };
-    // public  void   setRoles(String roles) { this.roles = roles; } // }}}
+
+
+    /* extra */
+    public boolean matchesPrincipal(Principal p) {
+        return p != null && p.getName().equals(this.getUsername());
+    }
 }
