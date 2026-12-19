@@ -14,7 +14,7 @@
 
     <div id="register">
       <h1>login</h1>
-      <form:form method="POST" action="/login" modelAttribute="userdto">
+      <form:form method="POST" action="/login" modelAttribute="userDto">
         <form:label path="username">username:</form:label>
         <form:input path="username" type="text"/>
 

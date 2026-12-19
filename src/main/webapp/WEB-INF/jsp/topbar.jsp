@@ -10,7 +10,7 @@
   </div>
 </div>
 
-<style>
+<style> /* ----- style ----- {{{ */ 
 #topbar-container: {
   padding: 0px;
   overflow: none;
@@ -42,8 +42,6 @@ body {
   margin: 0 auto;
 }
 </style>
-
-
 <!--
-  # vi: ft=html:syntax=html:
--->
+ vim: ft=html:syntax=html:
+  }}} -->

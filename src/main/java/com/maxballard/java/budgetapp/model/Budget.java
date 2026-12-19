@@ -20,8 +20,14 @@ public class Budget {
     public  User getUser()          { return this.user; }
     public  void setUser(User user) { this.user = user; }
 
-    @OneToMany(mappedBy="budget") // refers to property in associated object
+    @ElementCollection
+    @OrderBy("amount ASC")
     private List<BudgetLine> items;
     public  List<BudgetLine> getItems()           { return this.items; }
     public  void setItems(List<BudgetLine> items) { this.items = items; }
+
+    @Column(nullable = false, unique=true, updatable=false)
+    private String name;
+    public  String getName() { return this.name; }
+    public  void   setName(String name) { this.name = name; }
 }

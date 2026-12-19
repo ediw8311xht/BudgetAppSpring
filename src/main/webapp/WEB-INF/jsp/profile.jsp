@@ -1,0 +1,61 @@
+
+<!--
+  <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+  <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title><c:out value="${userProfileDto.username}"/></title>
+  </head>
+  <body>
+    <%@include file="topbar.jsp" %>
+
+    <div id="profile">
+      <h3 id="profile-username"><c:out value="${userProfileDto.username}"/></h3>
+
+      <div id="profile-budgets">
+        <c:forEach var="budget" items="${userProfileDto.budgets}">
+          <c:url value="/budget/view" var="budgetUrl">
+            <c:param name="username"   value="${userProfileDto.username}"/>
+            <c:param name="budgetName" value="${budget.name}"/>
+          </c:url>
+          <a class="budget-view">
+            <span id="budget-name"  class="budget-attr"><c:out value="${budget.name}"/></span>
+            <span id="budget-amount"class="budget-attr"><c:out value="${budget.amount}"/></span>
+            <!-- https://www.tutorialspoint.com/jsp/jstl_core_param_tag.htm -->
+          </a>
+        </c:forEach>
+        <sec:authorize access="hasAnyAuthority('ROLE_USER')">
+        </sec:authorize>
+        <a id="bugetclass="budget-view">
+          <span id="budget-name"  class="budget-attr"><c:out value="${budget.name}"/></span>
+          <span id="budget-amount"class="budget-attr"><c:out value="${budget.amount}"/></span>
+          <!-- https://www.tutorialspoint.com/jsp/jstl_core_param_tag.htm -->
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+.budget-view {
+  display: block;
+  padding: 10px;
+  margin: 10px;
+}
+.budget-attr {
+  display: inline-block;
+  padding: 5px 20px;
+  background-color: black;
+}
+.budget-amount {
+  color: green;
+}
+
+</style>
+<!--
+  # vim: ft=html:syntax=html:
+-->

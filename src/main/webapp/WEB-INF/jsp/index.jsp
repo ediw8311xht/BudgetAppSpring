@@ -17,5 +17,5 @@
 </html>
 
 <!--
-  # vi: ft=html:syntax=html:
+  # vim: ft=html:syntax=html:
 -->

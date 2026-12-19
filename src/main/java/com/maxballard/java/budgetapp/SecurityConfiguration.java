@@ -42,7 +42,7 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http) /* throws Exception */ {
         http
         // only temporary for testing (shouldn't use in production i know i know)
         .csrf((csrf) -> csrf.disable())

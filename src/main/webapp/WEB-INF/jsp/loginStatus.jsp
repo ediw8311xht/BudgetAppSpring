@@ -3,12 +3,15 @@
   <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 -->
 
-<sec:authorize access="hasAnyAuthority('ROLE_USER')" var="isAuthenticated">
-</sec:authorize>
+<!-- <sec:authorize access="hasAnyAuthority('ROLE_USER')" var="isAuthenticated"> -->
+<!-- </sec:authorize> -->
 <c:choose>
   <c:when test="${pageContext.request.userPrincipal.name != null}">
+    <c:url value="/profile" var="profileUrl">
+      <c:param name="username" value="${pageContext.request.userPrincipal.name}"/>
+    </c:url>
     <div class="auth-el"><a href="<c:url value='/logout'/>"   id="button-logout">logout</a></div>
-    <div class="auth-el"><a href="<c:url value='/profile'/>"  id="button-profile"><c:out value="${pageContext.request.userPrincipal.name}"/></a></div>
+    <div class="auth-el"><a href="${profileUrl}"  id="button-profile"><c:out value="${pageContext.request.userPrincipal.name}"/></a></div>
   </c:when>
   <c:otherwise>
     <div class="auth-el"><a href="<c:url value='/register'/>" id="button-register">register</a></div>
@@ -23,5 +26,5 @@
 </style>
 
 <!--
-  # vi: ft=html:syntax=html:
+  # vim: ft=html:syntax=html:
 -->
