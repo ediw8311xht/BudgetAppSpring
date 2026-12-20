@@ -45,7 +45,7 @@ public class BudgetController {
 
     @GetMapping("/view")
     public ModelAndView view(
-        @RequestParam("username") String username,
+        @RequestParam("username")   String username,
         @RequestParam("budgetName") String budgetName,
         Model model
     ) {
@@ -63,8 +63,8 @@ public class BudgetController {
         Principal p,
         RedirectAttributes redirectAttributes
     ) {
-        redirectAttributes.addAttribute("username", p.getName());
-        redirectAttributes.addAttribute("budgetName",     budgetName);
+        redirectAttributes.addAttribute("username",     p.getName());
+        redirectAttributes.addAttribute("budgetName",   budgetName);
 
         if (!budgetRepository.existsByUserUsernameAndName(p.getName(), budgetName)) {
             User user        = userService.findByUsername(p.getName()).get();
@@ -93,8 +93,7 @@ public class BudgetController {
             newBudget.setName(budgetName);
             user.addItem(newBudget); // sets user
             budgetRepository.save(newBudget);
-            // userService.sa
-            // userService.
+            userService.save(user);
         }
         return new ModelAndView("redirect:/budget/view");
     }
