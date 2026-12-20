@@ -1,5 +1,7 @@
-<input name="budgetName" type="hidden"/>
-
+<!-- {{{
+  <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+  <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+-->
 <!DOCTYPE html>
 <html>
   <head>
@@ -52,6 +54,20 @@
     </tr>
     </table>
 
+    <div id="category-totals">
+      <c:forEach var="category" items="${budgetDto.totalByCategory()}">
+      <div class="category-upper">
+          <div class="category-lower" style="float: left;">
+            <span style="color: #99FF99;">category: </span>
+            <span style="float: right;"><c:out value="${category.key}"/></span>
+          </div>
+          <div class="category-lower" style="float: right;">
+            <span style="color: #FFFF99;">amount: </span>
+            <span style="float: right;"><c:out value="${category.value}"/></span>
+          </div>
+      </div>
+      </c:forEach>
+    </div>
   </body> <!-- {{{ -->
 </html>
 
@@ -70,6 +86,17 @@ td input, td select, td textarea {
   width:      100%;
   box-sizing: border-box;
 }
+.category-lower {
+  background-color: #222;
+  padding: 5px;
+  width: 48%;
+  display: inline-block;
+}
+.category-lower span {
+  color: #AAA;
+  display: inline-block;
+}
+
 </style>
 
 <!--
