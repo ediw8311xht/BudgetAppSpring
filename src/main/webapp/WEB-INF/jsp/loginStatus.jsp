@@ -1,10 +1,9 @@
-<!--
+<!-- {{{
   <%@ taglib prefix="c" uri="jakarta.tags.core" %>
   <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
--->
-
-<sec:authorize access="hasAnyAuthority('ROLE_USER')" var="isAuthenticated">
-</sec:authorize>
+}}} -->
+<!-- <%--  <sec:authorize access="hasAnyAuthority('ROLE_USER')" var="isAuthenticated">  --%> -->
+<!-- <%--  </sec:authorize>  --%> -->
 <div class="auth-el" id="button-home-wrapper"><a href="/" >home</a></div>
 <c:choose>
   <c:when test="${pageContext.request.userPrincipal.name != null}">
@@ -19,8 +18,7 @@
     <div class="auth-el"><a href="<c:url value='/login'/>"    id="button-login">login</a></div>
   </c:otherwise>
 </c:choose>
-
-<style>
+<style> /* {{{ */
 #button-home-wrapper {
   float: left !important;
 }
@@ -31,4 +29,4 @@
 
 <!--
   # vim: ft=html:syntax=html:
--->
+}}}-->

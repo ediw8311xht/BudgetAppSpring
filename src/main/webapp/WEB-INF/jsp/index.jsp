@@ -10,7 +10,7 @@
     <title>Budget App</title>
   </head>
   <body>
-    <%@ include file="topbar.jsp" %>
+    <%@ include file="/WEB-INF/jsp/topbar.jsp" %>
 
     <h2>here</h2>
   </body>

@@ -26,9 +26,10 @@ import com.maxballard.java.budgetapp.model.BudgetRepository;
 import org.springframework.validation.BindingResult;
 import java.util.Collections;
 import jakarta.transaction.Transactional;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 // }}}
 
-@Controller
+@Controller // {{{
 @RequestMapping("/budget")
 public class BudgetController {
 
@@ -40,7 +41,7 @@ public class BudgetController {
         this.userService           = userService;
         this.authenticationManager = authenticationManager;
         this.budgetRepository      = budgetRepository;
-    }
+    } // }}}
 
     @GetMapping("/view")
     public ModelAndView view(
@@ -57,14 +58,22 @@ public class BudgetController {
 
     @Transactional
     @PostMapping("/new")
-    public ModelAndView add(@ModelAttribute("budgetDto") BudgetDto budget, BindingResult binding, Principal p) {
-        if (binding.hasErrors()) { return new ModelAndView("redirect:/404"); }
-        if (budgetRepository.existsByUserUsernameAndName(p.getName(), budget.name())) {
+    public ModelAndView add(
+        @RequestParam("name") String budgetName,
+        Principal p,
+        RedirectAttributes redirectAttributes
+    ) {
+        redirectAttributes.addFlashAttribute("username", p.getName());
+        redirectAttributes.addFlashAttribute("name",     budgetName);
+
+        if (budgetRepository.existsByUserUsernameAndName(p.getName(), budgetName)) {
             return new ModelAndView("redirect:/budget/view");
         } else {
             User user        = userService.findByUsername(p.getName()).get();
             Budget newBudget = new Budget();
-            user.getBudgets().add(newBudget);
+            newBudget.setName(budgetName);
+            user.addItem(newBudget); // sets user
+            budgetRepository.save(newBudget);
             // userService.sa
             // userService.
             return new ModelAndView("redirect:/");

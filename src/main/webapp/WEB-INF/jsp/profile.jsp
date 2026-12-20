@@ -10,10 +10,9 @@
     <title><c:out value="${userProfileDto.username}"/></title>
   </head>
   <body>
-    <!-- }}} -->
-    <%@include file="topbar.jsp" %>
+    <%@include file="/WEB-INF/jsp/topbar.jsp" %>
 
-      <!--   <!-- https://www.tutorialspoint.com/jsp/jstl_core_param_tag.htm -->
+    <!--   https://www.tutorialspoint.com/jsp/jstl_core_param_tag.htm }}}-->
     <div id="profile">
       <h3 id="profile-username">User: <span color="green"><c:out value="${userProfileDto.username}"/></span></h3>
 
@@ -24,9 +23,10 @@
             <c:param name="username"   value="${userProfileDto.username}"/>
             <c:param name="budgetName" value="${budget.name}"/>
           </c:url>
-          <a class="budget-view">
-            <span id="budget-name"  class="budget-attr"><c:out value="${budget.name}"/></span>
-            <span id="budget-amount" class="budget-attr"><c:out value="${budget.amount}"/></span>
+          <a class="budget-view" href="${budgetUrl}">
+            <span id="budget-name"   class="budget-attr"><c:out value="${budget.name}"/></span>
+            <span>click to view/edit</span>
+            <!-- <%-- <span id="budget-amount" class="budget-attr"><c:out value="${budget.amount}"/></span> --%> -->
             <!-- <%-- <span id="budget-amount" class="budget-attr"><c:out value="${budget.amount}"/></span> --%> -->
             <!-- https://www.tutorialspoint.com/jsp/jstl_core_param_tag.htm -->
           </a>
@@ -50,6 +50,7 @@
   display: block;
   padding: 10px;
   margin: 10px;
+  background-color: green;
 }
 .budget-attr {
   display: inline-block;

@@ -1,15 +1,13 @@
 
-<!--
+<!--{{{
   <%@ taglib prefix="c" uri="jakarta.tags.core" %>
   <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
--->
-
+}}}-->
 <div id="topbar-container">
   <div id="topbar">
-    <%@include file="loginStatus.jsp" %>
+    <%@include file="/WEB-INF/jsp/loginStatus.jsp" %>
   </div>
 </div>
-
 <style> /* ----- style ----- {{{ */ 
 #topbar-container: {
   padding: 0px;

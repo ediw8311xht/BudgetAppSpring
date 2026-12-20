@@ -10,7 +10,7 @@
     <title>Register</title>
   </head>
   <body>
-    <%@ include file="topbar.jsp" %>
+    <%@ include file="/WEB-INF/jsp/topbar.jsp" %>
 
     <div id="register">
       <h1>login</h1>
