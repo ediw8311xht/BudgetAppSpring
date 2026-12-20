@@ -42,7 +42,3 @@ title: resources i utilized
 1.  [Spring in Action 6e](https://www.manning.com/books/spring-in-action-sixth-edition)
     - [code samples](https://github.com/habuma/spring-in-action-6-samples)
 2.  [Spring in Action 5e](https://www.manning.com/books/spring-in-action-fifth-edition)
-
-## AI
-
-1.  [chat with gemini](<./Modern Spring Security.pdf>)

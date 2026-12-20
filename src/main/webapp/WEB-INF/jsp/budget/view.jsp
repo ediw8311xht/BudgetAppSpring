@@ -54,9 +54,7 @@
     </tr>
     </table>
 
-    <div id="overall-total">
-    </div>
-    <div id="category-totals">
+    <div id="category-totals" style="margin-top: 10px;">
       <c:forEach var="category" items="${budgetDto.totalByCategory()}">
       <div class="category-upper">
           <div class="category-lower" style="float: left;">
@@ -70,11 +68,11 @@
       </div>
       </c:forEach>
 
-      <div class="category-upper" style="margin-top: 50px;">
-          <div class="category-lower" style="float: left;">
+      <div id="category-upper-total" class="category-upper">
+          <div class="category-lower" style="float: left; margin-top: 50px;">
             <span style="color: #00FFFF;">overall total: </span>
           </div>
-          <div class="category-lower" style="float: right;">
+          <div class="category-lower" style="float: right; margin-top: 50px;">
             <span style="float: right; color: #FFFF00"><c:out value="${budgetDto.getTotal()}"/></span>
           </div>
       </div>
