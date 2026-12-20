@@ -63,8 +63,8 @@ public class BudgetController {
         Principal p,
         RedirectAttributes redirectAttributes
     ) {
-        redirectAttributes.addFlashAttribute("username", p.getName());
-        redirectAttributes.addFlashAttribute("name",     budgetName);
+        redirectAttributes.addAttribute("username", p.getName());
+        redirectAttributes.addAttribute("budgetName",     budgetName);
 
         if (budgetRepository.existsByUserUsernameAndName(p.getName(), budgetName)) {
             return new ModelAndView("redirect:/budget/view");
@@ -79,4 +79,6 @@ public class BudgetController {
             return new ModelAndView("redirect:/");
         }
     }
+
+    // @PostMapping("/new
 }
