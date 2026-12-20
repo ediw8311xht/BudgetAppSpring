@@ -58,6 +58,9 @@ public class BudgetController {
 
     @GetMapping("/edit") public String edit() { return "budget/edit"; }
 
+
+
+    /* very repetitive because i have no time */
     @Transactional
     @PostMapping("removeLine")
     public ModelAndView removeLine(

@@ -11,6 +11,14 @@ public record BudgetDto(
     @NotBlank String name,
     List<BudgetLineDto> items
 ) {
+    public enum LevelOfImportance {
+        // lower is better
+        FOOD(1),WATER(2),SHELTER(3),HEALTH(4),CHARITY(5),TRANSPORTATION(6),
+        TV(999),GAMING(999);
+        private final int level;
+        LevelOfImportance() { this.level = 20; }
+        LevelOfImportance(int level) { this.level = level; }
+    };
     public BudgetDto(String user, String name) { this(user, name, Collections.emptyList()); }
     public BudgetDto(Budget budget) {
         this( budget.getUser().getUsername(),
