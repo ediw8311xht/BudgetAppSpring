@@ -34,4 +34,14 @@ public class User {
     public boolean matchesPrincipal(Principal p) {
         return p != null && p.getName().equals(this.getUsername());
     }
+
+    public void addItem(Budget budget) {
+        this.budgets.add(budget);
+        budget.setUser(this);
+    }
+
+    public void removeItem(Budget budget) {
+        this.budgets.remove(budget);
+        budget.setUser(null);
+    }
 }

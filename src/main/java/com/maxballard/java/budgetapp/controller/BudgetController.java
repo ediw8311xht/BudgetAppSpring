@@ -25,6 +25,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import com.maxballard.java.budgetapp.model.BudgetRepository;
 import org.springframework.validation.BindingResult;
 import java.util.Collections;
+import jakarta.transaction.Transactional;
 // }}}
 
 @Controller
@@ -54,14 +55,18 @@ public class BudgetController {
 
     @GetMapping("/edit") public String edit() { return "budget/edit"; }
 
+    @Transactional
     @PostMapping("/new")
     public ModelAndView add(@ModelAttribute("budgetDto") BudgetDto budget, BindingResult binding, Principal p) {
         if (binding.hasErrors()) { return new ModelAndView("redirect:/404"); }
         if (budgetRepository.existsByUserUsernameAndName(p.getName(), budget.name())) {
             return new ModelAndView("redirect:/budget/view");
         } else {
-            User user = userService.findByUsername(p.getName()).get();
-            Budget newBudget = new Budget(user);
+            User user        = userService.findByUsername(p.getName()).get();
+            Budget newBudget = new Budget();
+            user.getBudgets().add(newBudget);
+            // userService.sa
+            // userService.
             return new ModelAndView("redirect:/");
         }
     }

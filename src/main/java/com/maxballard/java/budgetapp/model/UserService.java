@@ -20,9 +20,9 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     } // }}}
 
-    public boolean existsByUsername(String username)      { return this.userRepository.existsByUsername(username); }
-    public Optional<User> findByUsername(String username) { return this.userRepository.findByUsername(username); }
-    public boolean registerUser(NewUserDto newUserDto) {
+    public boolean        existsByUsername(String username) { return this.userRepository.existsByUsername(username); }
+    public Optional<User> findByUsername(String username)   { return this.userRepository.findByUsername(username); }
+    public boolean        registerUser(NewUserDto newUserDto) {
         if (userRepository.existsByUsername(newUserDto.username()))
             return false;
 
@@ -33,6 +33,9 @@ public class UserService {
         userRepository.save(user);
         return true;
     }
+
+
+    public void save(User user) { this.userRepository.save(user); }
 
     // public UserProfileDto getProfile(Long id) {
     //
