@@ -1,4 +1,4 @@
-<!-- {{{
+<!-- 
   <%@ taglib prefix="c" uri="jakarta.tags.core" %>
   <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 -->
@@ -9,7 +9,7 @@
     <title>View</title>
   </head>
   <body>
-    <%@include file="/WEB-INF/jsp/topbar.jsp" %><!-- }}} -->
+    <%@include file="/WEB-INF/jsp/topbar.jsp" %>
 
     <h3 id="budget-name"><c:out value="${budgetDto.name}"/></h3>
     <table id="budget-line-table">
@@ -54,6 +54,8 @@
     </tr>
     </table>
 
+    <div id="overall-total">
+    </div>
     <div id="category-totals">
       <c:forEach var="category" items="${budgetDto.totalByCategory()}">
       <div class="category-upper">
@@ -67,8 +69,17 @@
           </div>
       </div>
       </c:forEach>
+
+      <div class="category-upper" style="margin-top: 50px;">
+          <div class="category-lower" style="float: left;">
+            <span style="color: #00FFFF;">overall total: </span>
+          </div>
+          <div class="category-lower" style="float: right;">
+            <span style="float: right; color: #FFFF00"><c:out value="${budgetDto.getTotal()}"/></span>
+          </div>
+      </div>
     </div>
-  </body> <!-- {{{ -->
+  </body> 
 </html>
 
 <style>
@@ -102,4 +113,4 @@ td input, td select, td textarea {
 <!--
  vim: ft=html:syntax=html:
 -->
-<!-- }}} -->
+

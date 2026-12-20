@@ -34,7 +34,7 @@ public record BudgetDto(
     public HashMap<String, Double> totalByCategory() {
         HashMap<String, Double> totals = new HashMap<String, Double>();
         for (BudgetLineDto i : this.items) {
-            totals.merge(i.category(), i.amount(), (k, v) -> v + i.amount());
+            totals.merge(i.category(), i.amount(), Double::sum);
         }
         return totals;
     }
