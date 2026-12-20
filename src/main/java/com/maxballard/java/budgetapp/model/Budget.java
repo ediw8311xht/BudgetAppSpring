@@ -41,6 +41,6 @@ public class Budget {
     public Budget(User user, String name) { this(user, name, Collections.emptyList()); }
     public Budget(User user)              { this(user, null); }
 
-    public void addItem(BudgetLine item)      { this.items.add(item); }
-    public void removeLine(BudgetLine budget) { this.items.remove(budget); }
+    public void    addItem(BudgetLine item)         { this.items.add(item); }
+    public boolean removeItem(BudgetLine budget) { return this.items.remove(budget); }
 }

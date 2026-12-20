@@ -1,4 +1,4 @@
-<button class="remove-button-line">
+<input name="budgetName" type="hidden"/>
 
 <!DOCTYPE html>
 <html>
@@ -9,59 +9,65 @@
   <body>
     <%@include file="/WEB-INF/jsp/topbar.jsp" %><!-- }}} -->
 
+    <h3 id="budget-name"><c:out value="${budgetDto.name}"/></h3>
     <table id="budget-line-table">
       <tr>
-        <th>category</th> 
-        <th>amount</th> 
-        <th>name</th> 
+        <th>category</th>
+        <th>name</th>
+        <th>amount</th>
         <th></th>
       </tr>
     <c:forEach var="line" items="${budgetDto.items()}">
+      <c:url value="/budget/removeLine" var="budgetRemoveLine">
+        <c:param name="username"   value="${pageContext.request.userPrincipal.name}"/>
+        <c:param name="budgetName" value="${budgetDto.name}"/>
+      </c:url>
       <tr class="budget-line">
-        <td   class="button-line-category"><c:out value="${line.category()}"/></td> 
-        <td   class="button-line-amount"><c:out value="${line.amount()}"/></td> 
-        <td   class="button-line-name"><c:out value="${line.name()}"/></td> 
+        <td   class="button-line-category"><c:out value="${line.category()}"/></td>
+        <td   class="button-line-name"><c:out value="${line.name()}"/></td>
+        <td   class="button-line-amount"><c:out value="${line.amount()}"/></td>
         <td>
-          <form id="remove-budget-line" method="POST" action="">
+          <form id="remove-budget-line" method="POST" action="${budgetRemoveLine}">
+            <input  name="category" value="${line.category()}" type="hidden"/>
+            <input  name="name"     value="${line.name()}"    type="hidden"/>
+            <input  name="amount"   value="${line.amount()}"  type="hidden"/>
+            <input type="submit" value="remove"/>
           </form>
         </td>
       </tr>
     </c:forEach>
 
     <c:url value="/budget/newLine" var="budgetAddLineUrl">
-      <c:param name="username"   value="${userProfileDto.username}"/>
-      <c:param name="budgetName" value="${budget.name}"/>
+      <c:param name="username"   value="${pageContext.request.userPrincipal.name}"/>
+      <c:param name="budgetName" value="${budgetDto.name}"/>
     </c:url>
 
     <tr>
-      <form id="new-budget-line" method="POST"  action="${budgetAddLineUrl}" >
-        <td><input id="new-budget-amount"   name="amount"   type="number" /></td>
-        <td><input id="new-budget-category" name="category" type="text"   /></td>
-        <td><input id="new-budget-name"     name="name"     type="name"   /></td> 
-        <td><input type="submit"/></td>
+      <form id="new-budget-line" method="POST"  action="${budgetAddLineUrl}" model>
+        <td><input id="new-budget-category" name="category" type="text" /></td>
+        <td><input id="new-budget-name"     name="name"     type="text"   /></td>
+        <td><input id="new-budget-amount"   name="amount"   type="number"   /></td>
+        <td><input type="submit" /></td>
       </form>
     </tr>
     </table>
+
   </body> <!-- {{{ -->
 </html>
 
 <style>
 table {
-  table-layout: fixed;
-  width: 100%;
+  width:           100%;
+  table-layout:    fixed;
   border-collapse: collapse;
 }
-
 th, td {
-  border: 1px solid #ccc;
-  padding: 8px;
   text-align: left;
-  overflow-wrap: break-word;
+  padding:    8px;
+  border:     1px solid #cccccccc;
 }
-
-/* Prevents inputs from overflowing equal-width cells */
 td input, td select, td textarea {
-  width: 100%;
+  width:      100%;
   box-sizing: border-box;
 }
 </style>

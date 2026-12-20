@@ -19,9 +19,12 @@ public class BudgetLine {
     public  Double getAmount()             { return this.amount; }
     public  void   setAmount(Double value) { this.amount = value; }
 
-    /* ---------- other ---------- */
-    public boolean isIncome() { return this.amount > 0; }
 
+    /* ---------- other ---------- */
+    public boolean isIncome()  { return this.amount >= 0; }
+    public boolean isExpense() { return this.amount <  0; }
+
+    /* ---------- equals ---------- */
     /* https://www.baeldung.com/java-equals-hashcode-contracts */
     /* allows .remove() without messing up hibernate */
     @Override
@@ -38,5 +41,12 @@ public class BudgetLine {
     @Override
     public int hashCode() { return Objects.hash(this.category, this.name, this.amount); }
            
+    /* ---------- constructors ---------- */
+    public BudgetLine() {}
 
+    public BudgetLine(String category, String name, Double amount) {
+        this.category = category;
+        this.name = name;
+        this.amount = amount;
+    }
 }

@@ -27,6 +27,8 @@ import org.springframework.validation.BindingResult;
 import java.util.Collections;
 import jakarta.transaction.Transactional;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 // }}}
 
 @Controller // {{{
@@ -57,23 +59,46 @@ public class BudgetController {
     @GetMapping("/edit") public String edit() { return "budget/edit"; }
 
     @Transactional
-    @PostMapping("newLine")
-    public ModelAndView addLine(
-        @RequestParam("category") String budgetName,
+    @PostMapping("removeLine")
+    public ModelAndView removeLine(
+        @RequestParam("budgetName") String budgetName,
+        @BindParam BudgetLine budgetLine,
         Principal p,
         RedirectAttributes redirectAttributes
     ) {
+        Optional<Budget> budgetTest = budgetRepository.findByUserUsernameAndName(p.getName(), budgetName);
+
+        if (budgetTest.isEmpty()) { throw new ResponseStatusException(HttpStatus.NOT_FOUND, "budget not found");  }
+
+
         redirectAttributes.addAttribute("username",     p.getName());
         redirectAttributes.addAttribute("budgetName",   budgetName);
 
-        if (!budgetRepository.existsByUserUsernameAndName(p.getName(), budgetName)) {
-            User user        = userService.findByUsername(p.getName()).get();
-            Budget newBudget = new Budget();
-            newBudget.setName(budgetName);
-            user.addItem(newBudget); // sets user
-            budgetRepository.save(newBudget);
-            userService.save(user);
-        }
+        Budget budget = budgetTest.get();
+        budget.removeItem(budgetLine);
+        budgetRepository.save(budget);
+        return new ModelAndView("redirect:/budget/view");
+    }
+
+    @Transactional
+    @PostMapping("newLine")
+    public ModelAndView addLine(
+        @RequestParam("budgetName") String budgetName,
+        @BindParam BudgetLine budgetLine,
+        Principal p,
+        RedirectAttributes redirectAttributes
+    ) {
+        Optional<Budget> budgetTest = budgetRepository.findByUserUsernameAndName(p.getName(), budgetName);
+
+        if (budgetTest.isEmpty()) { throw new ResponseStatusException(HttpStatus.NOT_FOUND, "budget not found");  }
+
+
+        redirectAttributes.addAttribute("username",     p.getName());
+        redirectAttributes.addAttribute("budgetName",   budgetName);
+
+        Budget budget = budgetTest.get();
+        budget.addItem(budgetLine);
+        budgetRepository.save(budget);
         return new ModelAndView("redirect:/budget/view");
     }
 
