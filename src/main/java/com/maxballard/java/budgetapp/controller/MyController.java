@@ -20,6 +20,7 @@ import java.security.Principal;
 // import org.springframework.security.core.*;
 // import org.springframework.security.core.annotation.AuthenticationPrincipal;
 // import org.springframework.security.core.userdetails.UserDetails;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.Optional;
 // }}}
 @Controller
@@ -64,4 +65,5 @@ public class MyController {
         if (userService.registerUser(user)) return new ModelAndView("redirect:/login");
         else                                return new ModelAndView("redirect:/register");
     }
+
 }

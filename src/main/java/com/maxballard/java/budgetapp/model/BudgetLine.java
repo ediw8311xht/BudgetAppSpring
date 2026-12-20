@@ -1,5 +1,6 @@
 package com.maxballard.java.budgetapp.model;
 import jakarta.persistence.*;
+import java.util.Objects;
 
 @Embeddable
 public class BudgetLine {
@@ -20,4 +21,22 @@ public class BudgetLine {
 
     /* ---------- other ---------- */
     public boolean isIncome() { return this.amount > 0; }
+
+    /* https://www.baeldung.com/java-equals-hashcode-contracts */
+    /* allows .remove() without messing up hibernate */
+    @Override
+    public boolean equals(Object object) {
+        if (this == object)                         return true;
+        else if (!(object instanceof BudgetLine b)) return false;
+        else
+            return this.category.equals(b.category)
+                   && this.name.equals(b.name)
+                   && this.amount.equals(b.amount);
+    }
+
+    /* necessary, prevent messing up hibernate */
+    @Override
+    public int hashCode() { return Objects.hash(this.category, this.name, this.amount); }
+           
+
 }

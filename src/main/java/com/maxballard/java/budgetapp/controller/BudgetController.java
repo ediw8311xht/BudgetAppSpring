@@ -57,6 +57,28 @@ public class BudgetController {
     @GetMapping("/edit") public String edit() { return "budget/edit"; }
 
     @Transactional
+    @PostMapping("newLine")
+    public ModelAndView addLine(
+        @RequestParam("category") String budgetName,
+        Principal p,
+        RedirectAttributes redirectAttributes
+    ) {
+        redirectAttributes.addAttribute("username", p.getName());
+        redirectAttributes.addAttribute("budgetName",     budgetName);
+
+        if (!budgetRepository.existsByUserUsernameAndName(p.getName(), budgetName)) {
+            User user        = userService.findByUsername(p.getName()).get();
+            Budget newBudget = new Budget();
+            newBudget.setName(budgetName);
+            user.addItem(newBudget); // sets user
+            budgetRepository.save(newBudget);
+            // userService.sa
+            // userService.
+        }
+        return new ModelAndView("redirect:/budget/view");
+    }
+
+    @Transactional
     @PostMapping("/new")
     public ModelAndView add(
         @RequestParam("name") String budgetName,
@@ -66,9 +88,7 @@ public class BudgetController {
         redirectAttributes.addAttribute("username", p.getName());
         redirectAttributes.addAttribute("budgetName",     budgetName);
 
-        if (budgetRepository.existsByUserUsernameAndName(p.getName(), budgetName)) {
-            return new ModelAndView("redirect:/budget/view");
-        } else {
+        if (!budgetRepository.existsByUserUsernameAndName(p.getName(), budgetName)) {
             User user        = userService.findByUsername(p.getName()).get();
             Budget newBudget = new Budget();
             newBudget.setName(budgetName);
@@ -76,8 +96,8 @@ public class BudgetController {
             budgetRepository.save(newBudget);
             // userService.sa
             // userService.
-            return new ModelAndView("redirect:/");
         }
+        return new ModelAndView("redirect:/budget/view");
     }
 
     // @PostMapping("/new
